@@ -3,13 +3,10 @@ package Ejercicio_5_Parking;
 public class Parking {
 
     private int numeroTotalEspacios = 10;
-    private int espaciosDisponibles;
-    private boolean estaDisponible;
+    private int espaciosDisponibles = 10;
+    private boolean estaDisponible = true;
 
-    public Parking(
-            int numeroTotalEspacios,
-            int espaciosDisponibles,
-            boolean estaDisponible  ){
+    public Parking() {
 
         this.numeroTotalEspacios=numeroTotalEspacios;
         this.espaciosDisponibles=espaciosDisponibles;
@@ -20,8 +17,17 @@ public class Parking {
         }else if (espaciosDisponibles >= 10){
             this.estaDisponible=true;
         }
+
+        toString();
     }
-    public int quitarEspacio(){}
+    public synchronized int quitarEspacio(){
+       return this.espaciosDisponibles--;
+
+    }
+    public synchronized int ponerEspacio(){
+        return this.espaciosDisponibles++;
+
+    }
     public int getNumeroTotalEspacios() {
         return numeroTotalEspacios;
     }
@@ -44,5 +50,14 @@ public class Parking {
 
     public void setEstaDisponible(boolean estaDisponible) {
         this.estaDisponible = estaDisponible;
+    }
+
+    @Override
+    public String toString() {
+        return "Parking{" +
+                "numeroTotalEspacios: " + numeroTotalEspacios +
+                ", espaciosDisponibles: " + espaciosDisponibles +
+                ", estaDisponible: " + estaDisponible +
+                '}';
     }
 }

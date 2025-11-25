@@ -1,17 +1,28 @@
 package Ejercicio_5_Parking;
 
 
-public class Car {
+public class Car implements Runnable{
     private Parking parking;
+    private String nombre;
 
-    public Car(Parking parking) {
+    public Car(Parking parking, String nombre) {
         this.parking = parking;
+        this.nombre = nombre;
     }
 
-    public  synchronized int entrarParking(){
-        return parking.quitarEspacio();
-    }
-    public  synchronized int salirParking(){
-        return parking.ponerEspacio();
+
+    @Override
+    public void run() {
+        System.out.println(nombre + " intentando entrar...");
+        parking.quitarEspacio();
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+
+        }
+        parking.ponerEspacio();
+        System.out.println(nombre + " ha salido. Espacios: " + parking.getEspaciosDisponibles());
     }
 }

@@ -2,7 +2,7 @@ package Ejercicio_5_Parking;
 
 public class Parking {
 
-    private int numeroTotalEspacios = 10;
+    private int numeroTotalEspacios = 5;
     private int espaciosDisponibles = 10;
     private boolean estaDisponible = true;
 
@@ -15,7 +15,7 @@ public class Parking {
         if(espaciosDisponibles == 0){
             this.estaDisponible = false;
         }else if (espaciosDisponibles >= 10){
-            this.estaDisponible=true;
+            this.estaDisponible=false;
         }
 
         toString();
@@ -53,7 +53,7 @@ public class Parking {
     }
 
     @Override
-    public String toString() {
+    public  String toString() {
         return "Parking{" +
                 "numeroTotalEspacios: " + numeroTotalEspacios +
                 ", espaciosDisponibles: " + espaciosDisponibles +
